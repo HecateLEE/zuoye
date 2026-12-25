@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "需求分析",
+    "options": [
+      "说明书",
+      "责任",
+      "利益",
+      "许可"
+    ],
+    "answer": "C",
+    "points": 1,
+    "type": "single",
+    "withdrawn": false,
+    "publishedAt": "2026-12-25T07:19:40.034Z"
+  },
+  {
+    "id": 2,
+    "title": "更多的巴萨",
+    "options": [
+      "是",
+      "不是",
+      "可能是",
+      "也许不是"
+    ],
+    "answer": "A",
+    "points": 1,
+    "type": "single",
+    "withdrawn": false,
+    "publishedAt": "2026-12-25T10:47:38.444Z"
+  },
+  {
+    "id": 3,
+    "title": "55555",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "B",
+    "points": 1,
+    "type": "single",
+    "withdrawn": false,
+    "publishedAt": "2026-12-25T10:49:13.237Z"
+  }
+]

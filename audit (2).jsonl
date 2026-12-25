@@ -1,0 +1,14 @@
+{"at":"2026-12-24T03:44:45.120Z","sessionId":"CF-20261224-4UWJ","action":"teacher_auth_ok","actor":"teacher","detail":{}}
+{"at":"2026-12-24T03:44:45.130Z","sessionId":"CF-20261224-4UWJ","action":"roster_import","actor":"teacher","detail":{"count":5}}
+{"at":"2026-12-24T03:44:45.132Z","sessionId":"CF-20261224-4UWJ","action":"attendance_set","actor":"teacher","detail":{"status":"正常"}}
+{"at":"2026-12-24T03:44:45.137Z","sessionId":"CF-20261224-4UWJ","action":"attendance_set","actor":"teacher","detail":{"status":"迟到"}}
+{"at":"2026-12-24T03:44:45.142Z","sessionId":"CF-20261224-4UWJ","action":"student_join","actor":"stu_476c581340b5","detail":{}}
+{"at":"2026-12-24T03:44:45.144Z","sessionId":"CF-20261224-4UWJ","action":"student_join","actor":"stu_09a2314714cb","detail":{}}
+{"at":"2026-12-24T03:44:45.148Z","sessionId":"CF-20261224-4UWJ","action":"student_join","actor":"stu_6aff8be4cef9","detail":{}}
+{"at":"2026-12-24T03:44:45.153Z","sessionId":"CF-20261224-4UWJ","action":"danmaku_send","actor":"stu_476c581340b5","detail":{"danmakuId":1,"length":20}}
+{"at":"2026-12-24T03:44:45.155Z","sessionId":"CF-20261224-4UWJ","action":"danmaku_send","actor":"stu_09a2314714cb","detail":{"danmakuId":2,"length":17}}
+{"at":"2026-12-24T03:44:45.160Z","sessionId":"CF-20261224-4UWJ","action":"question_publish","actor":"teacher","detail":{"questionId":1,"optionCount":4}}
+{"at":"2026-12-24T03:44:45.165Z","sessionId":"CF-20261224-4UWJ","action":"answer_submit","actor":"stu_476c581340b5","detail":{"questionId":1,"answerId":1}}
+{"at":"2026-12-24T03:44:45.167Z","sessionId":"CF-20261224-4UWJ","action":"answer_submit","actor":"stu_09a2314714cb","detail":{"questionId":1,"answerId":2}}
+{"at":"2026-12-24T03:44:45.170Z","sessionId":"CF-20261224-4UWJ","action":"answer_submit","actor":"stu_6aff8be4cef9","detail":{"questionId":1,"answerId":3}}
+{"at":"2026-12-24T03:44:45.174Z","sessionId":"CF-20261224-4UWJ","action":"rollcall","actor":"teacher","detail":{"seedText":"2026-12-24-上机演示","count":1,"digest":"235c58fd3be31a2b"}}

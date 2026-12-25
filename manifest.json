@@ -1,0 +1,34 @@
+{
+  "sessionId": "CF-20261224-4UWJ",
+  "classroomName": "信息系统分析与设计 · 课堂互动",
+  "createdAt": "2026-12-24T03:44:36.808Z",
+  "archivedAt": "2026-12-24T03:44:45.176Z",
+  "counts": {
+    "roster": 5,
+    "attendance": 5,
+    "danmaku": 2,
+    "questions": 1,
+    "answers": 3,
+    "audit": 14
+  },
+  "files": [
+    "roster.csv",
+    "attendance.csv",
+    "danmaku.jsonl",
+    "questions.json",
+    "answers.csv",
+    "stats.json",
+    "audit.jsonl",
+    "manifest.json"
+  ],
+  "privacy": "roster.csv 含教学班原始名单仅供教师端本地归档；其余分析文件统一使用 pseudoId(HMAC-SHA256 前 12 位) 脱敏，入公共仓库时仅提交脱敏文件。",
+  "publicFiles": ["attendance.csv", "danmaku.jsonl", "answers.csv", "stats.json", "audit.jsonl", "manifest.json"],
+  "excludedFromPublicRepo": ["roster.csv", "questions.json"],
+  "sampleNote": "本目录为提交到仓库的脱敏归档样本；roster.csv 与 questions.json 仅保留在教师端本地，故不在样本目录中。",
+  "fieldSpec": {
+    "roster.csv": "序号,学号,姓名,专业,状态,备注,脱敏编号",
+    "danmaku.jsonl": "id,at,pseudoId,name,text,hidden",
+    "answers.csv": "答卷ID,题目ID,脱敏编号,选项,提交时间",
+    "stats.json": "questionId,title,answer,points,totalAnswers,duplicateBlocked,distribution,correctCount,accuracy,avgScore"
+  }
+}

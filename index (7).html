@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassFlow · 局域网课堂互动（教师端服务器版）</title>
+  <link rel="stylesheet" href="/classflow-style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ClassFlow <span class="sub">局域网课堂互动</span></h1>
+      <p id="server-info" class="server-info">正在连接教师端服务器…</p>
+    </div>
+    <div class="sync-box">
+      <span id="sync-status" class="badge muted">连接中</span>
+      <span id="sync-detail" class="sync-detail" aria-live="polite"></span>
+      <button type="button" id="btn-reconnect" class="btn small">重连</button>
+      <button type="button" id="btn-refresh" class="btn small">刷新</button>
+      <button type="button" id="btn-practice" class="btn small ghost">练习入口</button>
+    </div>
+  </header>
+
+  <div id="global-notice" class="notice info" role="status" aria-live="polite"></div>
+
+  <main class="layout">
+    <div class="col">
+      <!-- 学生加入 -->
+      <section class="card" aria-labelledby="join-title">
+        <h2 id="join-title">① 学生加入课堂</h2>
+        <p class="hint">在同一局域网打开本页面，输入教师公布的入课堂码（sharecode）即可参与；无需外网与账号。</p>
+        <div class="form-grid">
+          <label>学号<input id="input-sid" type="text" inputmode="numeric" maxlength="12" placeholder="8–12 位数字" autocomplete="off"></label>
+          <label>姓名<input id="input-name" type="text" maxlength="30" placeholder="真实姓名" autocomplete="off"></label>
+          <label>入课堂码<input id="input-sharecode" type="text" maxlength="6" placeholder="教师端屏幕公布" autocomplete="off"></label>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-join" class="btn primary">加入课堂</button>
+          <span class="muted">当前课堂码：<strong id="display-sharecode">—</strong></span>
+        </div>
+        <p id="join-msg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <!-- 教师身份 -->
+      <section class="card" aria-labelledby="teacher-auth-title">
+        <h2 id="teacher-auth-title">② 教师身份校验</h2>
+        <p class="hint">教师课堂码由教师端服务器本机启动时生成（勿投影控制台），前端源码不含任何明文口令。</p>
+        <div class="row">
+          <label>教师课堂码<input id="input-teacher-code" type="password" inputmode="numeric" maxlength="6" placeholder="6 位数字" autocomplete="off"></label>
+          <button type="button" id="btn-teacher-login" class="btn primary">进入教师面板</button>
+        </div>
+        <div id="security-note" class="security-note"></div>
+      </section>
+
+      <!-- 弹幕 -->
+      <section class="card" aria-labelledby="danmaku-title">
+        <h2 id="danmaku-title">③ 实时弹幕 <button type="button" id="danmaku-toggle" class="btn tiny ghost">隐藏弹幕</button></h2>
+        <div id="danmaku-list" class="danmaku-list" aria-live="polite"><p class="muted">暂无弹幕，来说第一句吧。</p></div>
+        <div class="row">
+          <label class="grow">发一条弹幕<input id="input-danmaku" type="text" maxlength="140" placeholder="最多 140 字，间隔 ≥ 0.8 秒"></label>
+          <button type="button" id="btn-send-danmaku" class="btn primary">发送</button>
+        </div>
+      </section>
+
+      <!-- 随堂题 -->
+      <section class="card" aria-labelledby="question-title">
+        <h2 id="question-title">④ 随堂题与作答</h2>
+        <div id="question-list" aria-live="polite"><p class="muted">教师尚未发布随堂题。</p></div>
+      </section>
+
+      <!-- 练习入口（v1.0 兼容） -->
+      <section class="card" id="practice-panel" hidden aria-labelledby="practice-title">
+        <h2 id="practice-title">练习入口（v1.0 兼容保留）</h2>
+        <p>可跳转课程数字教材章节练习或题库开展课后巩固；课堂互动数据仍由教师端服务器统一留存。</p>
+        <p><a href="/embed" target="_blank" rel="noopener">打开数字教材内嵌互动示例 →</a></p>
+      </section>
+    </div>
+
+    <div class="col">
+      <!-- 教师工作台 -->
+      <section class="card accent" id="teacher-panel" hidden aria-labelledby="teacher-title">
+        <h2 id="teacher-title">教师工作台</h2>
+
+        <h3>发布随堂题</h3>
+        <label class="block">题干<input id="q-title" type="text" maxlength="200" placeholder="例如：信息系统生命周期中，需求分析属于哪一阶段？"></label>
+        <label class="block">选项（每行一个，按 A/B/C… 顺序）<textarea id="q-options" rows="4" placeholder="A 选项内容&#10;B 选项内容&#10;C 选项内容"></textarea></label>
+        <div class="form-grid three">
+          <label>标准答案<input id="q-answer" type="text" maxlength="1" value="A" placeholder="A"></label>
+          <label>分值<input id="q-points" type="number" min="1" max="100" value="1"></label>
+          <button type="button" id="btn-publish-question" class="btn primary">发布题目</button>
+        </div>
+
+        <h3>答题统计（选项人数/占比 · 正确率 · 空状态）</h3>
+        <div id="stats-wrap" class="stats-wrap"><p class="muted">暂无题目统计。</p></div>
+        <button type="button" id="btn-export-stats" class="btn small">导出统计 CSV</button>
+
+        <h3>公平考核：可复现随机点名</h3>
+        <div class="form-grid three">
+          <label>抽取人数<input id="rollcall-count" type="number" min="1" max="20" value="1"></label>
+          <label>公开种子<input id="rollcall-seed" type="text" placeholder="如：第3节-2026-12-01"></label>
+          <button type="button" id="btn-rollcall" class="btn primary">随机点名</button>
+        </div>
+        <div id="rollcall-result" class="result" aria-live="polite"></div>
+
+        <h3>过程化课堂数据归档入仓</h3>
+        <p class="hint">一键生成名单、考勤、弹幕、题目、答卷、统计与审计的文本文件，存放于教师端 <code>data/archives/&lt;场次&gt;/</code>，由教师本地 Git 提交（无需 PAT）。</p>
+        <button type="button" id="btn-archive" class="btn primary">归档并生成入仓文件</button>
+        <pre id="archive-result" class="result" aria-live="polite"></pre>
+      </section>
+
+      <!-- 名单管理 -->
+      <section class="card" aria-labelledby="roster-title">
+        <h2 id="roster-title">名单导入 · 考勤标记 · 数据留存</h2>
+        <p class="hint">支持粘贴 / CSV / TSV / JSON / XLSX（本地内置解析，不走 CDN）；校验重复学号、非法学号（8–12 位数字）、专业缺省自动填「未填写」。</p>
+        <label class="block">粘贴名单或选择文件
+          <textarea id="roster-textarea" rows="5" placeholder="学号,姓名,专业,备注&#10;2503408001,张三,信息资源管理,&#10;2503408002,李四,,"></textarea>
+        </label>
+        <div class="row">
+          <input id="roster-file" type="file" accept=".csv,.txt,.json,.xlsx,.xls">
+          <button type="button" id="btn-parse" class="btn">解析并预览</button>
+        </div>
+        <p id="import-summary" class="msg" aria-live="polite"></p>
+        <div id="preview-wrap"></div>
+        <div class="row">
+          <button type="button" id="btn-confirm-import" class="btn primary">确认导入教师端数据仓</button>
+          <button type="button" id="btn-download-json" class="btn">导出名单 JSON</button>
+          <button type="button" id="btn-upload-repo" class="btn ghost">归档入仓（替代 PAT 上传）</button>
+        </div>
+        <h3>名单与考勤</h3>
+        <div id="roster-table"><p class="muted">尚未导入名单。</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    ClassFlow v2.0 · 教师端局域网服务器方案 · 零第三方依赖 · 数据可版本化入仓
+  </footer>
+
+  <script src="/classflow-cloud.js"></script>
+  <script src="/xlsx-lite.js"></script>
+  <script src="/classflow.js"></script>
+</body>
+</html>

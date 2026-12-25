@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数字教材内嵌互动示例 · 第 3 章 需求分析</title>
+  <style>
+    body{max-width:760px;margin:0 auto;padding:1.2rem;font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1b2436;background:#f8fafc}
+    h1{font-size:1.4rem;color:#12233f}h2{font-size:1.1rem;margin-top:1.5rem;border-left:4px solid #1d4ed8;padding-left:.6rem}
+    .progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:.5rem 0}
+    .progress div{height:100%;width:44%;background:#1d4ed8}
+    .btn{min-height:44px;padding:.45rem .9rem;border:1px solid #1d4ed8;border-radius:7px;background:#1d4ed8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+    .btn.ghost{background:#fff;color:#1d4ed8}
+    .card{background:#fff;border:1px solid #d9e0ee;border-radius:10px;padding:1rem;margin:1rem 0}
+    .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+    input{min-height:44px;padding:.4rem .6rem;border:1px solid #b8c4da;border-radius:7px;font:inherit;flex:1;min-width:140px}
+    .muted{color:#5a6478;font-size:.86rem}.notice{min-height:1.4rem;font-size:.88rem;color:#1e40af}
+    .dm{border-bottom:1px dashed #e2e8f0;padding:.3rem 0}
+  </style>
+</head>
+<body>
+  <!-- 与课程 html教材 app.js 相同的阅读进度 DOM 契约，保证兼容 -->
+  <p class="muted">《信息系统分析与设计》数字教材 · 第 3 章 · 内嵌互动演示页</p>
+  <h1>3.2 需求分析与可验证需求</h1>
+  <div class="progress"><div id="progress-fill"></div></div>
+  <p id="progress-txt" class="muted">已读 4 / 9 章（44%）</p>
+  <button type="button" id="markRead" class="btn ghost" data-ch="3">标记为已读</button>
+
+  <p>需求分析把模糊诉求转化为可验证的需求。读到这里，可直接在下方完成随堂互动——由教师端局域网服务器实时接收与统计，做到「读到哪、练到哪、互动到哪」。</p>
+
+  <section class="card">
+    <h2>随堂互动（由教师端服务器提供）</h2>
+    <p class="muted">连接地址：<span id="srv">同源</span> · 同步状态：<span id="st">连接中</span></p>
+    <div class="row">
+      <input id="sid" type="text" inputmode="numeric" maxlength="12" placeholder="学号">
+      <input id="name" type="text" maxlength="30" placeholder="姓名">
+      <input id="share" type="text" maxlength="6" placeholder="入课堂码">
+      <button type="button" id="join" class="btn">加入课堂</button>
+    </div>
+    <div class="row">
+      <input id="dm" type="text" maxlength="140" placeholder="读完本节，发一条弹幕谈谈你的理解">
+      <button type="button" id="send" class="btn">发弹幕</button>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <div id="questions"></div>
+    <div id="danmaku" style="max-height:180px;overflow:auto"></div>
+  </section>
+
+  <script src="/classflow-cloud.js"></script>
+  <script src="/classflow-embed.js"></script>
+  <script>
+  (function(){
+    "use strict";
+    var C = window.ClassFlowCloud;
+    var $ = function(id){ return document.getElementById(id); };
+    function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+    function note(t){ $("notice").textContent = t; }
+    var questions = [], danmakuList = [];
+    function renderQ(){
+      $("questions").innerHTML = questions.map(function(q){
+        return '<p><strong>#'+q.id+' '+esc(q.title)+'</strong></p><div class="row">'+
+          q.options.map(function(o,i){ return '<button type="button" class="btn ghost opt" data-q="'+q.id+'" data-o="'+String.fromCharCode(65+i)+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>'; }).join("")+
+          '</div>';
+      }).join("");
+      Array.from(document.querySelectorAll(".opt")).forEach(function(b){
+        b.addEventListener("click", async function(){
+          try { await C.submitAnswer(Number(b.dataset.q), b.dataset.o); note("答案已提交并锁定。"); b.disabled=true; }
+          catch(e){ note("提交失败："+e.message); }
+        });
+      });
+    }
+    function renderDm(list){
+      danmakuList = list || danmakuList;
+      $("danmaku").innerHTML = danmakuList.filter(function(d){return !d.hidden;}).slice(-20).map(function(d){
+        return '<div class="dm"><strong>'+esc(d.name)+'</strong> '+esc(d.text)+'</div>';
+      }).join("");
+    }
+    async function refresh(){
+      var s = await C.getState();
+      questions = s.questions || []; renderQ(); renderDm(s.danmaku || []);
+    }
+    $("join").addEventListener("click", async function(){
+      try { await C.joinClassroom($("sid").value.trim(), $("name").value.trim(), $("share").value.trim()); note("已加入课堂，可以发弹幕与作答。"); }
+      catch(e){ note("加入失败："+e.message); }
+    });
+    $("send").addEventListener("click", async function(){
+      try { await C.sendDanmaku($("dm").value.trim()); $("dm").value=""; }
+      catch(e){ note("发送失败："+e.message); }
+    });
+    // 教材原有「标记为已读」交互（独立实现，不改动 app.js 契约）
+    $("markRead").addEventListener("click", function(){
+      $("markRead").textContent = "✓ 已标记为已读";
+      $("progress-fill").style.width = "55%";
+      $("progress-txt").textContent = "已读 5 / 9 章（55%）";
+    });
+    $("srv").textContent = C.getBase();
+    C.startLiveSync(function(ev){
+      if(ev.type==="danmaku"){ danmakuList.push(ev); renderDm(); }
+      else if(ev.type==="danmaku_hidden"){ danmakuList.forEach(function(d){ if(d.id===ev.targetId) d.hidden=true; }); renderDm(); }
+      else if(ev.type==="question_published"){ questions.push(ev.question); renderQ(); }
+      else if(ev.type==="question_withdrawn"){ questions=questions.filter(function(q){return q.id!==ev.targetId;}); renderQ(); }
+    }, function(st, d){ $("st").textContent = st + (d ? " · " + d : ""); });
+    refresh().catch(function(e){ note("无法连接教师端："+e.message); });
+  })();
+  </script>
+</body>
+</html>

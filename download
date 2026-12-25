@@ -1,0 +1,20 @@
+# 运行期教师端会话与凭据（含 teacherToken / 盐哈希，禁止入仓）
+05-实施成果/data/session.json
+05-实施成果/data/events.jsonl
+05-实施成果/data/audit.jsonl
+05-实施成果/data/students.json
+05-实施成果/data/answers.json
+05-实施成果/data/questions.json
+05-实施成果/data/roster.json
+05-实施成果/data/attendance.json
+05-实施成果/data/danmaku.json
+05-实施成果/data/rollcalls.json
+05-实施成果/data/seq.json
+
+# 归档中含明文学号或标准答案的文件（仅留教师端本地）
+05-实施成果/data/archives/*/roster.csv
+05-实施成果/data/archives/*/questions.json
+
+# 临时文件
+*.tmp
+.DS_Store

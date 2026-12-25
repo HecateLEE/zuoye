@@ -1,0 +1,12 @@
+{
+  "host": "0.0.0.0",
+  "port": 8080,
+  "dataDir": "../data",
+  "classroomName": "信息系统分析与设计 · 课堂互动",
+  "sessionTtlHours": 4,
+  "heartbeatMs": 15000,
+  "maxEvents": 2000,
+  "danmakuMaxLength": 140,
+  "danmakuMinIntervalMs": 800,
+  "studentIdPattern": "^[0-9]{8,12}$"
+}

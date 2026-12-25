@@ -1,0 +1,11 @@
+{
+  "sessionId": "CF-20261225-73UC",
+  "classroomName": "信息系统分析与设计 · 课堂互动",
+  "createdAt": "2026-12-25T06:51:07.655Z",
+  "expiresAt": "2026-12-25T15:13:24.509Z",
+  "salt": "b0e4570eeb61d38a0c3ee510495fd415",
+  "sharecode": "3P7GWZ",
+  "tokenVersion": 1,
+  "teacherCodeHash": "1b17853fb04f04313e075c7bf4012171761f950e807a93177d975a022698bebb",
+  "teacherToken": "8583a35d956cc0b48bcbb6709a93a155343b70b5cf14cb86d24746dd00449a42"
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "seq": 1,
+    "studentId": "2503408001",
+    "name": "张明远",
+    "major": "信息资源管理",
+    "pseudoId": "stu_9ccc1b5926cf"
+  },
+  {
+    "seq": 2,
+    "studentId": "2503408002",
+    "name": "李思齐",
+    "major": "档案学",
+    "pseudoId": "stu_833368ef8db9"
+  },
+  {
+    "seq": 3,
+    "studentId": "2503408003",
+    "name": "王书瑶",
+    "major": "图书馆学",
+    "pseudoId": "stu_2114e2dfd0a7"
+  },
+  {
+    "seq": 4,
+    "studentId": "2503408004",
+    "name": "赵知行",
+    "major": "信息资源管理",
+    "pseudoId": "stu_e7e22b653a15"
+  },
+  {
+    "seq": 5,
+    "studentId": "2503408005",
+    "name": "陈清越",
+    "major": "档案学",
+    "pseudoId": "stu_386b0c9919a7"
+  },
+  {
+    "seq": 6,
+    "studentId": "2503408006",
+    "name": "周予安",
+    "major": "图书馆学",
+    "pseudoId": "stu_b8cfca1dd59d"
+  },
+  {
+    "seq": 7,
+    "studentId": "2503408007",
+    "name": "吴嘉言",
+    "major": "信息资源管理",
+    "pseudoId": "stu_da6406f3e03b"
+  },
+  {
+    "seq": 8,
+    "studentId": "2503408008",
+    "name": "郑若溪",
+    "major": "档案学",
+    "pseudoId": "stu_4370e134e60c"
+  },
+  {
+    "seq": 9,
+    "studentId": "2503408009",
+    "name": "孙墨白",
+    "major": "图书馆学",
+    "pseudoId": "stu_389557d97f5d"
+  },
+  {
+    "seq": 10,
+    "studentId": "2503408010",
+    "name": "马知微",
+    "major": "信息资源管理",
+    "pseudoId": "stu_3e509a22f406"
+  },
+  {
+    "seq": 11,
+    "studentId": "2503408011",
+    "name": "朱听澜",
+    "major": "档案学",
+    "pseudoId": "stu_7e48fb7b6175"
+  },
+  {
+    "seq": 12,
+    "studentId": "2503408012",
+    "name": "胡景行",
+    "major": "图书馆学",
+    "pseudoId": "stu_381ddf113159"
+  },
+  {
+    "seq": 13,
+    "studentId": "2503408013",
+    "name": "郭清和",
+    "major": "信息资源管理",
+    "pseudoId": "stu_8771180a17a9"
+  },
+  {
+    "seq": 14,
+    "studentId": "2503408014",
+    "name": "何砚舟",
+    "major": "档案学",
+    "pseudoId": "stu_73c27bccca61"
+  },
+  {
+    "seq": 15,
+    "studentId": "2503408015",
+    "name": "林照野",
+    "major": "图书馆学",
+    "pseudoId": "stu_6e40f23affa9"
+  },
+  {
+    "seq": 16,
+    "studentId": "2503408016",
+    "name": "高望舒",
+    "major": "信息资源管理",
+    "pseudoId": "stu_017389558a68"
+  },
+  {
+    "seq": 17,
+    "studentId": "2503408017",
+    "name": "罗见微",
+    "major": "档案学",
+    "pseudoId": "stu_d76b0b6cd136"
+  },
+  {
+    "seq": 18,
+    "studentId": "2503408018",
+    "name": "梁叙白",
+    "major": "图书馆学",
+    "pseudoId": "stu_bf202b435725"
+  },
+  {
+    "seq": 19,
+    "studentId": "2503408019",
+    "name": "宋云舒",
+    "major": "信息资源管理",
+    "pseudoId": "stu_49a9b2c722dd"
+  },
+  {
+    "seq": 20,
+    "studentId": "2503408020",
+    "name": "谢临川",
+    "major": "档案学",
+    "pseudoId": "stu_abb507bc9e91"
+  },
+  {
+    "seq": 21,
+    "studentId": "2503408021",
+    "name": "唐知夏",
+    "major": "图书馆学",
+    "pseudoId": "stu_bc2b197ba8f3"
+  },
+  {
+    "seq": 22,
+    "studentId": "2503408022",
+    "name": "韩星阔",
+    "major": "信息资源管理",
+    "pseudoId": "stu_6f389b4d2364"
+  },
+  {
+    "seq": 23,
+    "studentId": "2503408023",
+    "name": "冯晚晴",
+    "major": "档案学",
+    "pseudoId": "stu_7ceec5fb28e5"
+  },
+  {
+    "seq": 24,
+    "studentId": "2503408024",
+    "name": "于松言",
+    "major": "图书馆学",
+    "pseudoId": "stu_6ebc489dbac1"
+  },
+  {
+    "seq": 25,
+    "studentId": "2503408025",
+    "name": "董一诺",
+    "major": "信息资源管理",
+    "pseudoId": "stu_b7e503ce24dd"
+  },
+  {
+    "seq": 26,
+    "studentId": "2503408026",
+    "name": "萧以宁",
+    "major": "档案学",
+    "pseudoId": "stu_ffbc90b402f4"
+  },
+  {
+    "seq": 27,
+    "studentId": "2503408027",
+    "name": "程砚清",
+    "major": "图书馆学",
+    "pseudoId": "stu_429650055d45"
+  },
+  {
+    "seq": 28,
+    "studentId": "2503408028",
+    "name": "曹闻笛",
+    "major": "信息资源管理",
+    "pseudoId": "stu_138828f56452"
+  },
+  {
+    "seq": 29,
+    "studentId": "2503408029",
+    "name": "袁知许",
+    "major": "档案学",
+    "pseudoId": "stu_b526a03648eb"
+  },
+  {
+    "seq": 30,
+    "studentId": "2503408030",
+    "name": "邓书宁",
+    "major": "图书馆学",
+    "pseudoId": "stu_48b8f7299f90"
+  }
+]
